@@ -48,5 +48,15 @@ cf workers delete --worker cf-test1
 `cloudflare.config.ts`
 の
 `worker.name`
-で、worker 名を固定できるらしいので試す
-⇒ ちゃんと npm パッケージにしないとダメみたい
+で、worker 名を固定できるらしいので試す  
+⇒ ちゃんと npm パッケージにしないとダメみたい  
+⇒ こんな感じでいける
+
+```ts
+export default {
+	worker: {
+		compatibilityDate: "2026-12-07",
+		name: "好きな名前"
+	}
+};
+```
